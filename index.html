@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Periodic Table | NASA-Grade Scientific Platform</title>
+    <meta name="description" content="Explore the chemical elements in an interactive 3D periodic table with advanced scientific data and futuristic visualizations.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+</head>
+<body class="dark-theme">
+    <!-- Particle Background -->
+    <div id="bg-canvas-container"></div>
+
+    <!-- UI Overlay -->
+    <div class="app-shell">
+        <nav class="glass-nav">
+            <div class="nav-brand">
+                <span class="neon-text">ELEMENTUM</span>
+                <span class="tagline">3D QUANTUM ARCHIVE</span>
+            </div>
+            <div class="nav-controls">
+                <div class="search-wrapper">
+                    <input type="text" id="element-search" placeholder="Search element, symbol, or number...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="temp-control">
+                    <label>Temp: <span id="temp-value">298</span>K</label>
+                    <input type="range" id="temp-slider" min="0" max="6000" value="298">
+                </div>
+                <div class="filter-controls">
+                    <select id="sort-select">
+                        <option value="number">Atomic Number</option>
+                        <option value="name">Name</option>
+                        <option value="atomic_mass">Atomic Mass</option>
+                        <option value="melt">Melting Point</option>
+                        <option value="boil">Boiling Point</option>
+                    </select>
+                </div>
+                <button id="quiz-btn" class="glass-btn">Quiz Mode</button>
+            </div>
+        </nav>
+
+        <main class="table-container">
+            <div id="periodic-table" class="periodic-grid">
+                <!-- Elements will be injected here -->
+            </div>
+        </main>
+
+        <footer class="glass-footer">
+            <div class="legend-container">
+                <div class="legend-item" data-category="alkali metal"><span class="dot alkali"></span> Alkali</div>
+                <div class="legend-item" data-category="alkaline earth metal"><span class="dot alkaline-earth"></span> Alkaline Earth</div>
+                <div class="legend-item" data-category="transition metal"><span class="dot transition"></span> Transition</div>
+                <div class="legend-item" data-category="post-transition metal"><span class="dot post-transition"></span> Post-Transition</div>
+                <div class="legend-item" data-category="metalloid"><span class="dot metalloid"></span> Metalloid</div>
+                <div class="legend-item" data-category="diatomic nonmetal"><span class="dot nonmetal"></span> Nonmetal</div>
+                <div class="legend-item" data-category="noble gas"><span class="dot noble"></span> Noble Gas</div>
+                <div class="legend-item" data-category="lanthanide"><span class="dot lanthanide"></span> Lanthanide</div>
+                <div class="legend-item" data-category="actinide"><span class="dot actinide"></span> Actinide</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Element Modal -->
+    <div id="element-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <button class="close-modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-viz">
+                    <div id="modal-3d-container"></div>
+                    <div class="element-hero">
+                        <h1 id="modal-symbol" class="neon-symbol">H</h1>
+                        <h2 id="modal-name">Hydrogen</h2>
+                        <p id="modal-category" class="category-tag">Diatomic Nonmetal</p>
+                    </div>
+                </div>
+                <div class="modal-info">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Atomic Number</label>
+                            <span id="modal-number">1</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Atomic Mass</label>
+                            <span id="modal-mass">1.008</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Phase</label>
+                            <span id="modal-phase">Gas</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Density</label>
+                            <span id="modal-density">0.08988 g/L</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Melting Point</label>
+                            <span id="modal-melt">13.99 K</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Boiling Point</label>
+                            <span id="modal-boil">20.27 K</span>
+                        </div>
+                    </div>
+                    <div class="info-section">
+                        <h3>Summary</h3>
+                        <p id="modal-summary">Element details go here...</p>
+                    </div>
+                    <div class="info-section">
+                        <h3>Electron Configuration</h3>
+                        <code id="modal-electron-conf">1s1</code>
+                        <div id="electron-shell-viz" class="shell-viz"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
